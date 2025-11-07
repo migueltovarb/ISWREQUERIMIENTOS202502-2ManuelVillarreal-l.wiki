@@ -13,28 +13,28 @@
 
 | Código     | Título                                                                 |
 |------------|-------------------------------------------------------------------------|
-| [[HU_006]] | Registrar método de pago (efectivo / tarjeta / transferencia)           |
-| [[HU_007]] | Registrar total del pedido y cierre de cuenta                           |
-| [[HU_008]] | Consultar historial de pagos                                            |
+| [HU_006](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/6) | Registrar método de pago (efectivo / tarjeta / transferencia)           |
+| [HU_007](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/7) | Registrar total del pedido y cierre de cuenta                           |
+| [HU_008](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/8) | Consultar historial de pagos                                            |
 
 
 ## 4.3 Gestión del Menú
 
 | Código     | Título                                                                 |
 |------------|-------------------------------------------------------------------------|
-| [[HU_009]] | Agregar productos al menú                                               |
-| [[HU_010]] | Modificar productos y precios                                           |
-| [[HU_011]] | Eliminar productos del menú                                             |
-| [[HU_012]] | Visualizar menú disponible                                              |
+| [HU_009](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/9) | Agregar productos al menú                                               |
+| [HU_010](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/10) | Modificar productos y precios                                           |
+| [HU_011](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/11) | Eliminar productos del menú                                             |
+| [HU_012](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/12) | Visualizar menú disponible                                              |
 
 
 ## 4.4 Inventario
 
 | Código     | Título                                                                 |
 |------------|-------------------------------------------------------------------------|
-| [[HU_013]] | Registrar entrada y salida de insumos                                   |
-| [[HU_014]] | Actualizar existencias según pedidos                                    |
-| [[HU_015]] | Alertar inventario bajo                                                |
-| [[HU_016]] | Consultar inventario disponible                                        |
+| [HU_013](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/13) | Registrar entrada y salida de insumos                                   |
+| [HU_014](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/14) | Actualizar existencias según pedidos                                    |
+| [HU_015](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/15) | Alertar inventario bajo                                                |
+| [HU_016](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/16) | Consultar inventario disponible                                        |
 
 
