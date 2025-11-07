@@ -2,7 +2,7 @@
 
 | Código     | Título                                                                 |
 |------------|-------------------------------------------------------------------------|
-| [[HU_001]] | Registrar pedido (mesa, productos, cantidad, precio)                    |
+| [HU_001](https://github.com/migueltovarb/ISWREQUERIMIENTOS202502-2ManuelVillarreal-l/issues/1) | Registrar pedido (mesa, productos, cantidad, precio)                    |
 | [[HU_002]] | Actualizar estado del pedido (Preparación / Listo / Entregado)          |
 | [[HU_003]] | Consultar pedidos activos por mesa                                      |
 | [[HU_004]] | Cancelar pedido                                                         |
