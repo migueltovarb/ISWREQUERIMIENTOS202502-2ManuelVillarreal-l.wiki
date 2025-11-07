@@ -38,21 +38,3 @@
 | [[HU_016]] | Consultar inventario disponible                                        |
 
 
-## 4.5 Usuarios y Roles
-
-| Código     | Título                                                                 |
-|------------|-------------------------------------------------------------------------|
-| [[HU_017]] | Crear usuarios                                                          |
-| [[HU_018]] | Asignar roles y permisos                                                |
-| [[HU_019]] | Consultar historial de actividad                                        |
-
-
-## 4.6 Reportes
-
-| Código     | Título                                                                 |
-|------------|-------------------------------------------------------------------------|
-| [[HU_020]] | Reporte de ventas diarias                                               |
-| [[HU_021]] | Reporte de productos más vendidos                                       |
-| [[HU_022]] | Reporte de pedidos por hora o por mesa                                  |
-| [[HU_023]] | Exportar reportes (PDF / Excel)                                         |
-
