@@ -2,6 +2,7 @@
 <html>
 <body>
 <!--StartFragment--><h3><span>2.1 Perspectiva del producto</span></h3><p><span>El sistema centraliza las operaciones del restaurante: los meseros registran pedidos por mesa, cocina visualiza y cambia estados, el cajero cobra y emite comprobantes, y el administrador gestiona menú, inventario, reportes y usuarios. Sustituye registros manuales, reduce tiempos y errores, y aporta trazabilidad con reportes automatizados.
+
 flowchart LR
     A[Mesero] -->|Registra pedidos por mesa| B(Sistema de Pedidos)
     B --> C[Cocina]
