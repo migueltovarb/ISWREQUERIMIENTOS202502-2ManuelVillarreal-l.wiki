@@ -1,104 +1,92 @@
-5.1 Requerimientos de Rendimiento
+# 05 – Requerimientos No Funcionales
 
-RQN-01 — Tiempo de respuesta:
-El sistema debe cargar la vista principal de pedidos y mesas en menos de 2 segundos, bajo una carga de hasta 30 usuarios simultáneos.
+## 5.1 Rendimiento
 
-RQN-02 — Flujo en cocina:
-Las actualizaciones de estado (“En preparación”, “Listo”, “Entregado”) deben reflejarse en cocina y mesa en un máximo de 1 segundo mediante consultas eficientes y actualización asincrónica cuando sea posible.
+**RQN-01 — Tiempo de respuesta**  
+El sistema debe cargar las vistas principales (mesas, pedidos, cocina) en menos de **2 segundos** con hasta **30 usuarios simultáneos**.
 
-RQN-03 — Generación de reportes:
-Los reportes (ventas diarias, productos más vendidos, inventario) deben generarse en menos de 5 segundos para rangos de hasta 10 000 registros.
+**RQN-02 — Actualización de estados**  
+Los cambios de estado del pedido deben reflejarse en todas las vistas relacionadas con un retraso no mayor a **1 segundo**.
 
-RQN-04 — Escalabilidad:
-El sistema debe permitir un crecimiento futuro hasta 200 mesas, 10 000 productos registrados, y 100 usuarios concurrentes sin comprometer tiempos aceptables.
+**RQN-03 — Generación de reportes**  
+Los reportes deben generarse en menos de **5 segundos** para rangos de hasta **10.000 registros**.
 
-5.2 Requerimientos de Seguridad
+**RQN-04 — Escalabilidad**  
+El sistema debe soportar hasta **200 mesas**, **10.000 productos** y **100 usuarios concurrentes** sin degradación significativa.
 
-RQN-05 — Autenticación:
-El sistema debe implementar autenticación segura mediante JWT o sesiones Django e impedir accesos no autorizados.
+---
 
-RQN-06 — Control de roles:
-Cada usuario solo podrá acceder a las funciones de su rol (Mesero, Cocina, Cajero, Administrador).
-Acciones críticas (modificar precios, inventario, reportes) deben ser exclusivas del Administrador.
+## 5.2 Seguridad
 
-RQN-07 — Protección de datos:
-La comunicación debe realizarse bajo HTTPS para evitar ataques de interceptación de datos.
+**RQN-05 — Autenticación segura**  
+El sistema debe utilizar **JWT** o autenticación de sesiones de Django.
 
-RQN-08 — Auditoría:
-Todo cambio en menú, pedidos e inventario debe registrarse en un historial interno con:
+**RQN-06 — Control de roles**  
+Cada usuario solo podrá ejecutar funciones según su rol asignado.
 
-usuario
+**RQN-07 — Protección de datos**  
+Todo intercambio debe realizarse mediante **HTTPS**.
 
-fecha y hora
+**RQN-08 — Auditoría**  
+Debe registrarse historial de cambios: usuario, fecha, acción y valores antes/después.
 
-acción
+**RQN-09 — Almacenamiento seguro de contraseñas**  
+Las credenciales se almacenarán mediante hashing seguro (por ejemplo, PBKDF2).
 
-valor antes/después
+---
 
-RQN-09 — Acceso físico:
-Las credenciales no deben almacenarse en texto plano. Se usarán hashes con salt (por ejemplo, Django PBKDF2).
+## 5.3 Usabilidad
 
-5.3 Requerimientos de Usabilidad
+**RQN-10 — Interfaz intuitiva**  
+Un usuario nuevo debe aprender a crear y enviar pedidos en menos de **10 minutos**.
 
-RQN-10 — Interfaz intuitiva:
-La interfaz deberá ser simple, clara y diseñada para que un usuario nuevo pueda operar lo básico (crear pedido y cambiar estado) en menos de 10 minutos de aprendizaje.
+**RQN-11 — Diseño responsivo**  
+La interfaz debe adaptarse a PC, tablets y móviles.
 
-RQN-11 — Diseño responsive:
-El sistema debe visualizarse correctamente en:
+**RQN-12 — Accesibilidad**  
+El sistema debe incluir texto legible, buen contraste y botones grandes.
 
-PC
+---
 
-Tablets (cocina/meseros)
+## 5.4 Fiabilidad
 
-Móviles (consultas rápidas)
+**RQN-13 — Disponibilidad**  
+El sistema debe estar disponible el **98%** del tiempo en horario laboral.
 
-RQN-12 — Accesibilidad:
-Debe cumplir niveles básicos de contraste, tipografía legible y botones grandes para permitir uso en ambientes de cocina.
+**RQN-14 — Recuperación ante fallos**  
+El sistema debe recuperarse automáticamente después de una caída sin pérdida de pedidos.
 
-5.4 Requerimientos de Fiabilidad
+**RQN-15 — Integridad de datos**  
+Los pedidos no deben duplicarse ni eliminarse sin quedar registrados.
 
-RQN-13 — Disponibilidad:
-El sistema debe estar operativo 98% del tiempo durante el horario comercial del restaurante.
+---
 
-RQN-14 — Recuperación ante fallos:
-En caso de caída del servidor o desconexión temporal, el sistema debe permitir:
+## 5.5 Mantenibilidad
 
-recuperación automática de sesión
+**RQN-16 — Modularidad del código**  
+El backend debe estar dividido en módulos (pedidos, menú, usuarios, inventario, reportes).
 
-evitar pérdida de pedidos en curso
+**RQN-17 — Documentación interna**  
+Las funciones críticas deben incluir comentarios claros.
 
-sincronizar cambios al restablecer conexión
+**RQN-18 — Migraciones seguras**  
+El sistema debe permitir actualizaciones mediante migraciones controladas.
 
-RQN-15 — Integridad:
-Los pedidos no pueden duplicarse, perderse ni alterarse sin registro en auditoría.
+---
 
-5.5 Requerimientos de Mantenibilidad
+## 5.6 Reglas de Negocio
 
-RQN-16 — Estructura modular:
-El backend debe organizarse en módulos (pedidos, menús, usuarios, inventario, reportes) para facilitar mantenimiento.
+**RN-01 — Flujo de estados**  
+En preparación → Listo → Entregado → (opcional) Cancelado.
 
-RQN-17 — Código documentado:
-Cada módulo y función crítica debe incluir comentarios y documentación mínima para permitir mantenimiento por nuevos desarrolladores.
+**RN-02 — Inventario dependiente de ventas**  
+Cada venta debe descontar automáticamente del inventario.
 
-RQN-18 — Actualizaciones seguras:
-El sistema debe permitir actualizaciones sin afectar datos existentes, mediante migraciones controladas (Django migrations).
+**RN-03 — Comprobantes únicos**  
+Cada pago debe generar un comprobante consecutivo único.
 
-5.6 Reglas del Negocio
+**RN-04 — Restricción horaria**  
+Los meseros solo pueden operar dentro del horario del restaurante.
 
-RN-01 — Estados válidos del pedido:
-En preparación → Listo → Entregado → (opcional: Cancelado).
-No se permite saltar estados sin autorización de admin.
-
-RN-02 — Manejo de inventario:
-Un pedido solo puede registrarse si el inventario tiene disponibilidad.
-Toda venta descuenta automáticamente del inventario.
-
-RN-03 — Comprobantes y facturación:
-Cada pago debe generar un comprobante único numerado según normativa del país.
-
-RN-04 — Horarios:
-Mesero solo puede registrar pedidos dentro del horario del restaurante.
-Administrador puede operar todo el tiempo.
-
-RN-05 — Modificación de precios:
-Solo el Administrador puede cambiar precios del menú.
+**RN-05 — Gestión de precios**  
+Solo el Administrador puede modificar precios.
