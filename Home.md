@@ -1,4 +1,4 @@
-Bienvenido al documento de Especificación de Requerimientos de Software (SRS) para el Sistema de Gestión de Pedidos para Restaurante.
+Bienvenido al documento de Especificación de Requerimientos de Software para el Sistema de Gestión de Pedidos para Restaurante.
 Este documento sigue el estándar IEEE 830 y describe la estructura funcional y no funcional del sistema, incluyendo:
  Índice
 
