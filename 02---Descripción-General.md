@@ -31,7 +31,54 @@ flowchart LR
 ```
 
 
-</span></p><h3><span>2.2 Funciones del producto</span></h3><ul data-spread="false"><li><p><span>Registro de pedidos por mesa con productos, cantidades y precios.</span></p></li><li><p><span>Actualización de estados del pedido: </span><strong><span>En preparación → Listo → Entregado</span></strong><span> (y </span><strong><span>Cancelado</span></strong><span>).</span></p></li><li><p><span>Registro de pagos (efectivo, tarjeta, transferencia) y emisión de comprobantes/facturas.</span></p></li><li><p><span>Administración del menú (agregar, modificar, eliminar productos y precios).</span></p></li><li><p><span>Reportes: ventas diarias, productos más vendidos, pedidos por hora.</span></p></li><li><p><span>Control de inventario (insumos/productos, entradas/salidas, alertas de stock mínimo).</span></p></li><li><p><span>Gestión de usuarios y roles (mesero, cajero, administrador) y consulta de historial por fecha/usuario.</span></p></li></ul><h3><span>2.3 Clases de usuarios y características</span></h3>
+</span></p><h3><span>2.2 Funciones del producto</span></h3><ul data-spread="false"><li><p><span>Registro de pedidos por mesa con productos, cantidades y precios.</span></p></li><li><p><span>Actualización de estados del pedido: </span><strong><span>En preparación → Listo → Entregado</span></strong><span> (y </span><strong><span>Cancelado</span></strong><span>).</span></p></li><li><p><span>Registro de pagos (efectivo, tarjeta, transferencia) y emisión de comprobantes/facturas.</span></p></li><li><p><span>Administración del menú (agregar, modificar, eliminar productos y precios).</span></p></li><li><p><span>Reportes: ventas diarias, productos más vendidos, pedidos por hora.</span></p></li><li><p><span>Control de inventario (insumos/productos, entradas/salidas, alertas de stock mínimo).</span></p></li><li><p><span>Gestión de usuarios y roles (mesero, cajero, administrador) y consulta de historial por fecha/usuario.</span></p></li></ul><h3><span>
+```mermaid
+flowchart TD
+
+    subgraph Pedidos
+        A1[Registrar pedidos por mesa<br/>productos, cantidades y precios]
+        A2[Actualizar estado del pedido<br/>En preparación → Listo → Entregado → Cancelado]
+    end
+
+    subgraph Pagos
+        B1[Registrar pagos<br/>efectivo, tarjeta, transferencia]
+        B2[Emitir comprobantes / facturas]
+    end
+
+    subgraph Menú
+        C1[Administrar menú<br/>agregar, modificar, eliminar productos]
+    end
+
+    subgraph Reportes
+        D1[Ventas diarias]
+        D2[Productos más vendidos]
+        D3[Pedidos por hora]
+    end
+
+    subgraph Inventario
+        E1[Control de inventario<br/>entradas, salidas]
+        E2[Alertas de stock mínimo]
+    end
+
+    subgraph Usuarios
+        F1[Gestión de usuarios y roles<br/>mesero, cajero, administrador]
+        F2[Consulta de historial<br/>por fecha / usuario]
+    end
+
+    %% Relaciones principales
+    A1 --> A2
+    B1 --> B2
+    C1 --> A1
+    D1 --> A1
+    D2 --> A1
+    D3 --> A1
+    E1 --> A1
+    E2 --> E1
+    F1 --> A1
+    F2 --> F1
+```
+
+2.3 Clases de usuarios y características</span></h3>
 Actor | Características
 -- | --
 Mesero | Crea/edita pedidos por mesa; envía a cocina; puede marcar Entregado.
