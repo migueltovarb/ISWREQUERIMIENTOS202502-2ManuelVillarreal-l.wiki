@@ -1,7 +1,7 @@
 # Sistema de Gestión de Pedidos para Restaurante
 
 Bienvenido al documento oficial de **Especificación de Requerimientos de Software ** para el *Sistema de Gestión de Pedidos para Restaurante*.  
-Este documento sigue la estructura propuesta por el estándar **IEEE 830**, proporcionando una descripción clara, ordenada y completa del sistema, sus interfaces, características y restricciones.
+Este documento sigue la estructura propuesta por el estándar , proporcionando una descripción clara, ordenada y completa del sistema, sus interfaces, características y restricciones.
 
 El propósito de este Wiki es servir como **fuente central de referencia** para desarrolladores, administradores del restaurante, docentes y evaluadores del proyecto. Aquí encontrarás toda la información necesaria para comprender el sistema desde un punto de vista funcional, técnico y operativo.
 
